@@ -157,10 +157,12 @@ export function HeroSection() {
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <motion.a
               href={product.gumroadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ y: -2 }}
               whileTap={{ y: 0 }}
               transition={{ duration: 0.2 }}
-              className="gumroad-button group inline-flex items-center gap-3 rounded-full bg-moss-dark px-7 py-4 text-[13.5px] font-medium tracking-wide text-cream"
+              className="group inline-flex items-center gap-3 rounded-full bg-moss-dark px-7 py-4 text-[13.5px] font-medium tracking-wide text-cream"
             >
               <span>Claim your copy · ${product.price}</span>
               <ArrowIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" />

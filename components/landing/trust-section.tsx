@@ -162,9 +162,11 @@ export function TrustSection() {
 
                 <motion.a
                   href={product.gumroadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   whileHover={{ y: -2 }}
                   whileTap={{ y: 0 }}
-                  className="gumroad-button group relative mt-8 flex w-full items-center justify-between rounded-2xl bg-moss-dark px-6 py-4 text-cream"
+                  className="group relative mt-8 flex w-full items-center justify-between rounded-2xl bg-moss-dark px-6 py-4 text-cream"
                 >
                   <span className="text-[14px] font-medium tracking-wide">
                     Yes, send me the handbook

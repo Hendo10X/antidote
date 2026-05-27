@@ -23,7 +23,9 @@ export default function Page() {
           </nav>
           <a
             href={product.gumroadUrl}
-            className="gumroad-button hidden rounded-full border border-ink/15 px-4 py-2 text-[12px] font-medium tracking-wide text-ink transition hover:border-moss-dark hover:text-moss-dark md:inline-flex"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden rounded-full border border-ink/15 px-4 py-2 text-[12px] font-medium tracking-wide text-ink transition hover:border-moss-dark hover:text-moss-dark md:inline-flex"
           >
             Order · ${product.price}
           </a>

@@ -21,7 +21,7 @@ const rows = [
   },
   {
     aspect: "Cost over a year",
-    local: "$40–$80 a month, indefinitely.",
+    local: "$40 to $80 a month, indefinitely.",
     book: "$37 once. Yours forever.",
   },
   {
@@ -50,8 +50,8 @@ export function ComparisonSection() {
         </div>
 
         <div className="mt-14 overflow-hidden rounded-[24px] border border-ink/10 bg-cream">
-          {/* head */}
-          <div className="grid grid-cols-[1.1fr_1fr_1fr] items-end border-b border-ink/10 px-6 pt-5 pb-4 md:px-10">
+          {/* Header row, desktop only */}
+          <div className="hidden grid-cols-[1.1fr_1fr_1fr] items-end border-b border-ink/10 px-6 pt-5 pb-4 md:grid md:px-10">
             <span className="text-[10.5px] tracking-[0.22em] text-ink/45 uppercase">
               Compare
             </span>
@@ -65,7 +65,7 @@ export function ComparisonSection() {
             </div>
           </div>
 
-          {/* rows */}
+          {/* Rows */}
           <ul>
             {rows.map((r, i) => (
               <motion.li
@@ -74,22 +74,39 @@ export function ComparisonSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: i * 0.05 }}
-                className="grid grid-cols-1 gap-x-0 gap-y-2 border-b border-ink/8 px-6 py-6 last:border-b-0 md:grid-cols-[1.1fr_1fr_1fr] md:gap-y-0 md:px-10"
+                className="border-b border-ink/8 px-5 py-6 last:border-b-0 sm:px-6 md:grid md:grid-cols-[1.1fr_1fr_1fr] md:gap-x-6 md:px-10"
               >
-                <div className="font-sans font-semibold text-[16px] tracking-tight text-ink">
-                  <span className="mr-2 font-sans font-semibold text-[10.5px] text-clay tabular-nums">
+                {/* Aspect title */}
+                <div className="flex items-baseline gap-3 font-sans font-semibold text-[16px] tracking-tight text-ink md:text-[16px]">
+                  <span className="font-sans font-semibold text-[10.5px] text-clay tabular-nums">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  {r.aspect}
+                  <span>{r.aspect}</span>
                 </div>
-                <p
-                  className="text-[14px] leading-[1.6] text-ink/55"
-                  dangerouslySetInnerHTML={{ __html: r.local }}
-                />
-                <p
-                  className="text-[14px] leading-[1.6] text-ink"
-                  dangerouslySetInnerHTML={{ __html: r.book }}
-                />
+
+                {/* Local */}
+                <div className="mt-4 md:mt-0">
+                  <div className="mb-1.5 flex items-center gap-2 text-[10px] tracking-[0.18em] text-ink/45 uppercase md:hidden">
+                    <span className="size-1.5 rounded-full bg-ink/25" />
+                    Local remedy shop
+                  </div>
+                  <p
+                    className="text-[14px] leading-[1.6] text-ink/55"
+                    dangerouslySetInnerHTML={{ __html: r.local }}
+                  />
+                </div>
+
+                {/* Handbook */}
+                <div className="mt-4 md:mt-0">
+                  <div className="mb-1.5 flex items-center gap-2 text-[10px] tracking-[0.18em] text-moss-dark uppercase md:hidden">
+                    <span className="size-1.5 rounded-full bg-moss" />
+                    The handbook
+                  </div>
+                  <p
+                    className="text-[14px] leading-[1.6] text-ink"
+                    dangerouslySetInnerHTML={{ __html: r.book }}
+                  />
+                </div>
               </motion.li>
             ))}
           </ul>

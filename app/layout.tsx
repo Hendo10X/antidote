@@ -1,5 +1,4 @@
 import { Fraunces, Geist } from "next/font/google"
-import Script from "next/script"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -34,8 +33,6 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
-        {/* Gumroad overlay. Any link with className="gumroad-button" opens checkout inline. */}
-        <Script src="https://gumroad.com/js/gumroad.js" strategy="afterInteractive" />
       </body>
     </html>
   )
